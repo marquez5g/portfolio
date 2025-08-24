@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gabriel Márquez · Web Developer</title>
+  <meta name="description" content="Portfolio website for a web developer inspired by nature, night skies, and vibrant urban moments." />
+  <meta name="theme-color" content="#0b1020" />
+
+  <!-- FONTS: elegant display + developer mono -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Palette pulled from your photos */
+      --sky-900:#0b1020;   /* deep night */
+      --sky-700:#121a33;   /* starfield base */
+      --star-200:#dbe7ff;  /* stars */
+      --forest-600:#2b6b4f;/* leaves, moss walls */
+      --forest-400:#57a07d;/* fresh greens */
+      --sunset-500:#ff6b3d;/* warm oranges */
+      --gold-400:#ffcc66;  /* light painting / sparks */
+      --fog-300:#9fb4c3;   /* cloudy mountains */
+      --stone-800:#1f1f1f; /* subway/urban */
+      --cream-50:#f8f7f3;  /* paper */
+
+      --bg:var(--sky-900);
+      --text:#e7ecf3;
+      --muted:#a7b0c2;
+      --card:rgba(13,18,36,.6);
+      --glass:rgba(255,255,255,.06);
+      --ring:rgba(255,255,255,.15);
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:20px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial; color:var(--text); background:var(--bg);
+      line-height:1.6; overflow-x:hidden;
+    }
+    /* --- Cosmic gradient wash + subtle texture --- */
+    .bg-wash{
+      position:fixed; inset:0; pointer-events:none; z-index:-2;
+      background:
+        radial-gradient(1200px 700px at 80% 20%, rgba(255,107,61,.20), transparent 60%), /* sunset orange */
+        radial-gradient(1000px 600px at 15% 25%, rgba(87,160,125,.20), transparent 60%), /* forest green */
+        radial-gradient(600px 400px at 70% 85%, rgba(159,180,195,.20), transparent 70%), /* fog */
+        linear-gradient(180deg, var(--sky-700), var(--sky-900));
+      filter:saturate(105%);
+    }
+    /* Starfield canvas sits below content */
+    #stars{position:fixed; inset:0; z-index:-1; display:block;}
+
+    header{
+      position:sticky; top:0; z-index:20; backdrop-filter:blur(10px);
+      background:linear-gradient(180deg, rgba(5,8,18,.75), rgba(5,8,18,.35) 70%, transparent);
+      border-bottom:1px solid var(--ring);
+    }
+    .wrap{max-width:1100px; padding:0 20px; margin:0 auto;}
+    nav{display:flex; align-items:center; justify-content:space-between; height:64px;}
+    nav a.brand{
+      font-family:'DM Serif Display', serif;
+      font-size:1.35rem;
+      letter-spacing:.5px;
+      text-decoration:none;
+      color:var(--text);
+      white-space:nowrap;
+    }
+    .navlinks{display:flex; gap:18px; align-items:center}
+    .navlinks a{color:var(--muted); text-decoration:none; font-weight:600; font-size:.95rem}
+    .navlinks a:hover{color:var(--text)}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid var(--ring);
+      background:var(--glass);
+      color:var(--text);
+      text-decoration:none;
+      box-shadow:var(--shadow);
+      white-space:nowrap;
+      min-width:0;
+    }
+    .btn:hover{transform:translateY(-1px)}
+
+    @media (max-width: 500px) {
+      nav a.brand {
+        font-size: 1.05rem;
+        max-width: 90vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .btn {
+        font-size: 0.97rem;
+        padding: 8px 10px;
+        max-width: 98vw;
+      }
+      nav .navlinks {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+    }
+
+    .hero{padding:90px 0 40px}
+    .hero-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:36px; align-items:center}
+    @media (max-width: 700px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+      }
+    }
+    h1{
+      font-family:'DM Serif Display', serif; font-size:clamp(2.2rem, 5vw, 4rem); line-height:1.1; margin:0 0 12px;
+      text-shadow:0 8px 30px rgba(0,0,0,.6);
+    }
+    .tag{
+      display:inline-flex; gap:6px; align-items:center; font-family:"Fira Code", monospace; font-size:.9rem; color:var(--gold-400);
+      background:linear-gradient(90deg, rgba(255,204,102,.18), rgba(255,107,61,.18));
+      border:1px dashed rgba(255,204,102,.35); padding:6px 10px; border-radius:999px;
+    }
+    .lead{font-size:1.1rem; color:#d6dceb; margin:16px 0 22px}
+
+    .card{background:var(--card); border:1px solid var(--ring); border-radius:var(--radius); box-shadow:var(--shadow)}
+    .hero-card{padding:18px; display:grid; gap:10px}
+    .hero-card code{font-family:"Fira Code",monospace; font-size:.95rem; color:#e5f1ff}
+
+    .section{padding:70px 0}
+    .section h2{font-family:'DM Serif Display',serif; font-size:clamp(1.6rem, 3.8vw, 2.6rem); margin:0 0 14px}
+    .section p{color:#d7dde9}
+
+    /* Project grid */
+    .grid{display:grid; gap:18px}
+    @media(min-width:800px){.grid.cols-3{grid-template-columns:repeat(3,1fr)}}
+    @media(min-width:700px){.hero-grid{grid-template-columns:1.2fr 1fr}}
+
+    .project{
+      position:relative; overflow:hidden; isolation:isolate; min-height:260px; padding:18px; display:flex; flex-direction:column; justify-content:flex-end;
+    }
+    .project .meta{display:flex; gap:10px; align-items:center; margin-bottom:auto}
+    .project .badge{font-family:"Fira Code",monospace; font-size:.8rem; padding:4px 10px; border-radius:999px; border:1px solid var(--ring); background:rgba(0,0,0,.25)}
+    .project h3{margin:6px 0 4px; font-size:1.2rem}
+    .project p{margin:0; color:#e9eefb; opacity:.9}
+    .project .cta{margin-top:12px}
+
+    /* Photo-inspired overlays per card */
+    .bg-forest{background:
+      radial-gradient(800px 400px at 20% 0%, rgba(87,160,125,.45), transparent 70%),
+      linear-gradient(180deg, rgba(17,34,28,.65), rgba(17,34,28,.95)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop stop-color="%232b6b4f" offset="0"/><stop stop-color="%230b1020" offset="1"/></linearGradient></defs><rect fill="url(%23g)" width="100%" height="100%"/></svg>') center/cover;
+      background-blend-mode:overlay,normal,normal;
+      border-image:linear-gradient(90deg, rgba(87,160,125,.8), rgba(219,231,255,.25)) 1;
+    }
+    .bg-sunset{background:
+      radial-gradient(800px 400px at 80% 0%, rgba(255,107,61,.5), transparent 70%),
+      linear-gradient(180deg, rgba(40,17,14,.75), rgba(17,8,7,.95));
+      border-image:linear-gradient(90deg, rgba(255,107,61,.8), rgba(255,204,102,.6)) 1;
+    }
+    .bg-night{background:
+      radial-gradient(900px 500px at 50% -10%, rgba(219,231,255,.18), transparent 70%),
+      linear-gradient(180deg, rgba(6,10,25,.8), rgba(5,9,20,.98));
+      border-image:linear-gradient(90deg, rgba(219,231,255,.55), rgba(159,180,195,.35)) 1;
+    }
+    .bg-urban{background:
+      radial-gradient(700px 360px at 75% 20%, rgba(255,204,102,.25), transparent 70%),
+      linear-gradient(180deg, rgba(20,20,24,.8), rgba(12,12,14,.98));
+      border-image:linear-gradient(90deg, rgba(233,238,251,.25), rgba(255,204,102,.35)) 1;
+    }
+
+    /* About grid */
+    .about{display:grid; gap:18px}
+    @media(min-width:850px){.about{grid-template-columns:1.1fr .9fr}}
+    .about .photo{
+      border-radius:var(--radius); border:1px solid var(--ring); height:100%; min-height:280px; background:
+        linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.6)),
+        url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=60');
+      background-size:cover; background-position:center; box-shadow:var(--shadow)
+    }
+
+    /* Gallery-like strip influenced by your grid */
+    .strip{display:grid; grid-auto-flow:column; grid-auto-columns:80%; gap:16px; overflow-x:auto; padding-bottom:2px; scroll-snap-type:x mandatory}
+    .strip .tile{scroll-snap-align:start; min-height:280px; border-radius:var(--radius); border:1px solid var(--ring); background-position:center; background-size:cover; filter:saturate(110%);}
+    .tile.t1{background-image:url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=60')} /* mountains */
+    .tile.t2{background-image:url('https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=1200&q=60')} /* milky way */
+    .tile.t3{background-image:url('https://images.unsplash.com/photo-1482192505345-5655af888cc4?auto=format&fit=crop&w=1200&q=60')} /* cats */
+    .tile.t4{background-image:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=60')} /* subway */
+    .tile.t5{background-image:url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=60')} /* rainbow valley */
+
+    /* Footer */
+    footer{padding:60px 0 80px; border-top:1px solid var(--ring); text-align:center; color:var(--muted)}
+    footer .links{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+
+    /* Small rainbow underline accent */
+    .underline{
+      background:linear-gradient(90deg, var(--forest-400), var(--gold-400), var(--sunset-500));
+      height:3px; border-radius:2px; width:72px; margin:10px 0 16px
+    }
+    /* Floating leaf corner SVG */
+    .leaf-corner{position:absolute; right:-14px; top:-14px; opacity:.25; transform:rotate(15deg)}
+
+    /* Theme toggle */
+    .theme-toggle{position:fixed; right:16px; bottom:18px; z-index:50}
+  </style>
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="bg-wash"></div>
+
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#top">Gabriel Márquez</a>
+      <div class="navlinks">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="#contact" aria-label="Email Gabriel">
+          <!-- mail icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6h16v12H4z" stroke="currentColor"/><path d="m4 7 8 6 8-6" stroke="currentColor"/></svg>
+          Get in touch
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-grid">
+        <div>
+          <span class="tag">const role = "web developer";</span>
+          <h1>Nature‑inspired interfaces for the human web.</h1>
+          <p class="lead">I design and build fast, accessible sites and apps with a style guided by my camera roll: <em>starry nights</em>, <em>green forests</em>, warm <em>sunsets</em>, and a touch of <em>urban grit</em>.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn" href="#work">See projects</a>
+            <a class="btn" href="#about">About me</a>
+          </div>
+        </div>
+        <div class="card hero-card" aria-label="Quick facts">
+          <div class="underline"></div>
+          <code>// tech I enjoy</code>
+          <code>stack = ["TypeScript", "Node", "Vanilla JS", "PWAs", "CSS Art"]; </code>
+          <code>// ethos</code>
+          <code>performance & accessibility > everything;</code>
+          <code>// now</code>
+          <code>building tools that feel like calm mornings after rain ☕🌿</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="section">
+      <h2>Selected work</h2>
+      <p>Four visual themes echoing my photo gallery — each project tile inherits a palette: <strong>Forest</strong>, <strong>Sunset</strong>, <strong>Night</strong>, and <strong>Urban</strong>.</p>
+      <div class="grid cols-3">
+        <article class="card project bg-forest">
+          <svg class="leaf-corner" width="90" height="90" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 60c40-60 72-42 88-46-6 20-12 40-46 62C18 94 6 60 6 60Z" stroke="white" opacity=".6"/></svg>
+          <div class="meta"><span class="badge">PWA</span><span class="badge">Fastify</span></div>
+          <h3>Trail Notes</h3>
+          <p>Offline‑first field journal for hikes. Leafy gradients, tactile cards.</p>
+          <div class="cta"><a class="btn" href="#">Live</a> <a class="btn" href="#">Code</a></div>
+        </article>
+        <article class="card project bg-sunset">
+          <div class="meta"><span class="badge">Vanilla JS</span><span class="badge">WebGL</span></div>
+          <h3>Glow Studio</h3>
+          <p>Micro site with kinetic typography and warm twilight accents.</p>
+          <div class="cta"><a class="btn" href="#">Live</a> <a class="btn" href="#">Code</a></div>
+        </article>
+        <article class="card project bg-night">
+          <div class="meta"><span class="badge">Canvas</span><span class="badge">Accessibility</span></div>
+          <h3>Star Chart</h3>
+          <p>Lightweight star maps & constellations; keyboard navigable.</p>
+          <div class="cta"><a class="btn" href="#">Live</a> <a class="btn" href="#">Code</a></div>
+        </article>
+        <article class="card project bg-urban">
+          <div class="meta"><span class="badge">Node</span><span class="badge">REST</span></div>
+          <h3>Metro API</h3>
+          <p>Clean endpoints and docs; industrial neutrals with spark highlights.</p>
+          <div class="cta"><a class="btn" href="#">Live</a> <a class="btn" href="#">Code</a></div>
+        </article>
+        <article class="card project bg-night">
+          <div class="meta"><span class="badge">TS</span><span class="badge">Library</span></div>
+          <h3>Comet</h3>
+          <p>A tiny animation helper — smooth by default, no dependencies.</p>
+          <div class="cta"><a class="btn" href="#">Docs</a></div>
+        </article>
+        <article class="card project bg-forest">
+          <div class="meta"><span class="badge">Design</span><span class="badge">CSS</span></div>
+          <h3>Moss UI</h3>
+          <p>Accessible component styles inspired by ivy walls and wood grain.</p>
+          <div class="cta"><a class="btn" href="#">Preview</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STRIP mimicking Instagram grid energy -->
+    <section class="section" aria-label="Photo-inspired strip">
+      <h2>Visual cues I design with</h2>
+      <div class="strip" role="list">
+        <div class="tile t1" role="listitem" aria-label="Andean mountains after rain"></div>
+        <div class="tile t2" role="listitem" aria-label="Milky Way core"></div>
+        <div class="tile t3" role="listitem" aria-label="Curious cats on colorful canvas"></div>
+        <div class="tile t4" role="listitem" aria-label="Subway interior, urban lines"></div>
+        <div class="tile t5" role="listitem" aria-label="Rainbow over valley"></div>
+      </div>
+      <p style="margin-top:12px; color:var(--muted)">Replace the strip images with your own later — the palette and layout will already match.</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="about">
+        <div>
+          <h2>About me</h2>
+          <div class="underline"></div>
+          <p>Hi! I’m Gabriel, a Colombian developer who blends <strong>clean engineering</strong> with <strong>calm, nature‑driven visuals</strong>. I’m into progressive enhancement, micro‑interactions, and keeping bundles tiny.</p>
+          <ul>
+            <li>Performance budgets & Core Web Vitals</li>
+            <li>Accessible UI systems (WCAG 2.2 AA)</li>
+            <li>Node, TypeScript/JavaScript, HTML/CSS</li>
+            <li>PWAs, Service Workers, SSR/SSG</li>
+          </ul>
+          <p style="color:var(--muted)">Fun: astrophotography, hikes, and the occasional steel‑wool long exposure.</p>
+        </div>
+        <div class="photo" role="img" aria-label="Moody mountains with fog"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2>Let’s build something</h2>
+      <p>Reach out for collaboration, freelance work, or just to say hi.</p>
+      <form class="card" style="padding:18px; display:grid; gap:10px" onsubmit="sendEmail(event)">
+        <label>
+          <span style="display:block; margin-bottom:6px">Your email</span>
+          <input id="email" type="email" required placeholder="you@example.com" style="width:100%; padding:12px 14px; background:var(--glass); color:var(--text); border:1px solid var(--ring); border-radius:12px"/>
+        </label>
+        <label>
+          <span style="display:block; margin-bottom:6px">Message</span>
+          <textarea id="message" required rows="5" placeholder="Tell me about your idea…" style="width:100%; padding:12px 14px; background:var(--glass); color:var(--text); border:1px solid var(--ring); border-radius:12px"></textarea>
+        </label>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+          <button class="btn" type="submit">Send</button>
+          <a class="btn" href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="links">
+        <a href="#top">Back to top</a>
+        <span>•</span>
+        <span>© <span id="year"></span> Gabriel Márquez</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- THEME TOGGLE -->
+  <button class="btn theme-toggle" onclick="cycleTheme()" title="Toggle theme">
+    <span id="themeLabel">Night</span>
+  </button>
+
+  <script>
+    /* ================= STARFIELD (night photos) ================= */
+    (function(){
+      const c = document.getElementById('stars');
+      const x = c.getContext('2d');
+      let w, h, stars;
+      function resize(){ w = c.width = window.innerWidth; h = c.height = window.innerHeight; init(); }
+      function init(){
+        const count = Math.min(300, Math.floor((w*h)/7000));
+        stars = Array.from({length: count}, () => ({
+          x: Math.random()*w,
+          y: Math.random()*h,
+          r: Math.random()*1.2 + .2,
+          a: Math.random()*1,
+          s: Math.random()*0.08 + 0.01
+        }));
+        draw(0);
+      }
+      function draw(t){
+        x.clearRect(0,0,w,h);
+        // deep vignette
+        const g = x.createRadialGradient(w/2,h/2,0, w/2,h/2, Math.max(w,h)/1.1);
+        g.addColorStop(0,'rgba(11,16,32,0)');
+        g.addColorStop(1,'rgba(11,16,32,0.6)');
+        x.fillStyle = g; x.fillRect(0,0,w,h);
+        stars.forEach(st => {
+          st.a += st.s; const twinkle = (Math.sin(st.a)+1)/2; // 0..1
+          x.beginPath();
+          x.arc(st.x, st.y, st.r*(.5+twinkle), 0, Math.PI*2);
+          x.fillStyle = `rgba(219,231,255,${0.3+twinkle*0.7})`;
+          x.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      addEventListener('resize', resize, {passive:true});
+      resize();
+    })();
+
+    /* ================= THEME CYCLER =================
+       Themes echo your gallery moods: Night (default), Dawn, Sunset. */
+    const themes = {
+      night: {
+        bg:'var(--sky-900)', text:'#e7ecf3', wash1:'rgba(219,231,255,.20)', wash2:'rgba(87,160,125,.20)', wash3:'rgba(159,180,195,.20)'
+      },
+      dawn: {
+        bg:'#0e1530', text:'#f4f7ff', wash1:'rgba(140,170,255,.30)', wash2:'rgba(120,205,170,.25)', wash3:'rgba(250,214,165,.18)'
+      },
+      sunset: {
+        bg:'#141015', text:'#fff6ea', wash1:'rgba(255,107,61,.35)', wash2:'rgba(255,204,102,.25)', wash3:'rgba(87,160,125,.18)'
+      }
+    };
+    let current = 'night';
+    function applyTheme(t){
+      current = t; document.getElementById('themeLabel').textContent = t.charAt(0).toUpperCase()+t.slice(1);
+      // update background wash in place
+      const wash = document.querySelector('.bg-wash');
+      const cfg = themes[t];
+      document.documentElement.style.setProperty('--bg', cfg.bg);
+      document.body.style.color = cfg.text;
+      wash.style.background = `radial-gradient(1200px 700px at 80% 20%, ${cfg.wash1}, transparent 60%),
+        radial-gradient(1000px 600px at 15% 25%, ${cfg.wash2}, transparent 60%),
+        radial-gradient(600px 400px at 70% 85%, ${cfg.wash3}, transparent 70%),
+        linear-gradient(180deg, var(--sky-700), var(--bg))`;
+    }
+    function cycleTheme(){
+      applyTheme(current === 'night' ? 'dawn' : current === 'dawn' ? 'sunset' : 'night');
+    }
+
+    /* ================= CONTACT (mailto helper) ================= */
+    function sendEmail(e){
+      e.preventDefault();
+      const email = /** @type {HTMLInputElement} */(document.getElementById('email')).value.trim();
+      const message = /** @type {HTMLTextAreaElement} */(document.getElementById('message')).value.trim();
+      const subject = encodeURIComponent('Project inquiry');
+      const body = encodeURIComponent(message + '\n\n— ' + email);
+      // Replace with your email
+      window.location.href = `mailto:hello@example.com?subject=${subject}&body=${body}`;
+    }
+
+    // misc
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
