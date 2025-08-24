@@ -1,15 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Gabriel Márquez · Web Developer</title>
-  <meta name="description" content="Portfolio website for a web developer inspired by nature, night skies, and vibrant urban moments." />
+  <title>Gabriel Márquez · Desarrollador Web</title>
+  <meta name="description" content="Portafolio de un desarrollador web inspirado en la naturaleza, cielos estrellados y momentos urbanos vibrantes." />
   <meta name="theme-color" content="#0b1020" />
-
-  <!-- FONTS: elegant display + developer mono -->
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-
   <style>
     :root{
       /* Palette pulled from your photos */
@@ -59,7 +56,13 @@
       border-bottom:1px solid var(--ring);
     }
     .wrap{max-width:1100px; padding:0 20px; margin:0 auto;}
-    nav{display:flex; align-items:center; justify-content:space-between; height:64px;}
+    nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      height:64px;
+      gap: 0;
+    }
     nav a.brand{
       font-family:'DM Serif Display', serif;
       font-size:1.35rem;
@@ -68,7 +71,11 @@
       color:var(--text);
       white-space:nowrap;
     }
-    .navlinks{display:flex; gap:18px; align-items:center}
+    .navlinks{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
     .navlinks a{color:var(--muted); text-decoration:none; font-weight:600; font-size:.95rem}
     .navlinks a:hover{color:var(--text)}
     .btn{
@@ -84,24 +91,49 @@
       box-shadow:var(--shadow);
       white-space:nowrap;
       min-width:0;
+      margin-left:14px;
     }
     .btn:hover{transform:translateY(-1px)}
 
     @media (max-width: 500px) {
+      nav {
+        flex-direction: row;
+        align-items: center;
+        height: auto;
+        padding: 8px 0;
+        gap: 0;
+      }
       nav a.brand {
-        font-size: 1.05rem;
-        max-width: 90vw;
+        font-size: 1.02rem;
+        max-width: 32vw;
         overflow: hidden;
         text-overflow: ellipsis;
+        margin-bottom: 0;
+        margin-right: 8px;
+        flex-shrink: 0;
+      }
+      .navlinks {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        width: auto;
+        margin-bottom: 0;
+      }
+      .navlinks a {
+        font-size: 0.97rem;
+        padding: 7px 10px;
+        white-space: nowrap;
       }
       .btn {
         font-size: 0.97rem;
-        padding: 8px 10px;
+        padding: 7px 10px;
         max-width: 98vw;
-      }
-      nav .navlinks {
-        flex-wrap: wrap;
-        gap: 10px;
+        white-space: nowrap;
+        margin-left: 10px;
       }
     }
 
@@ -212,14 +244,10 @@
     <nav class="wrap">
       <a class="brand" href="#top">Gabriel Márquez</a>
       <div class="navlinks">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-        <a class="btn" href="#contact" aria-label="Email Gabriel">
-          <!-- mail icon -->
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6h16v12H4z" stroke="currentColor"/><path d="m4 7 8 6 8-6" stroke="currentColor"/></svg>
-          Get in touch
-        </a>
+        <a href="#work" data-i18n="nav.work">Proyectos</a>
+        <a href="#about" data-i18n="nav.about">Sobre mí</a>
+        <a class="btn" href="#contact" aria-label="Email Gabriel" data-i18n="nav.contact">Contacto</a>
+        <button class="btn" id="langToggle">EN</button>
       </div>
     </nav>
   </header>
@@ -229,30 +257,32 @@
     <section class="hero" id="top">
       <div class="hero-grid">
         <div>
-          <span class="tag">const role = "web developer";</span>
-          <h1>Nature‑inspired interfaces for the human web.</h1>
-          <p class="lead">I design and build fast, accessible sites and apps with a style guided by my camera roll: <em>starry nights</em>, <em>green forests</em>, warm <em>sunsets</em>, and a touch of <em>urban grit</em>.</p>
+          <span class="tag" data-i18n="hero.role">const role = "web developer";</span>
+          <h1 data-i18n="hero.title">Interfaces inspiradas en la naturaleza para la web humana.</h1>
+          <p class="lead" data-i18n="hero.lead">
+            Diseño y construyo sitios y aplicaciones rápidas y accesibles con un estilo guiado por mi galería: <em>noches estrelladas</em>, <em>bosques verdes</em>, <em>atardeceres cálidos</em> y un toque <em>urbano</em>.
+          </p>
           <div style="display:flex; gap:10px; flex-wrap:wrap">
-            <a class="btn" href="#work">See projects</a>
-            <a class="btn" href="#about">About me</a>
+            <a class="btn" href="#work" data-i18n="hero.projects">Ver proyectos</a>
+            <a class="btn" href="#about" data-i18n="hero.about">Sobre mí</a>
           </div>
         </div>
         <div class="card hero-card" aria-label="Quick facts">
           <div class="underline"></div>
-          <code>// tech I enjoy</code>
-          <code>stack = ["TypeScript", "Node", "Vanilla JS", "PWAs", "CSS Art"]; </code>
-          <code>// ethos</code>
-          <code>performance & accessibility > everything;</code>
-          <code>// now</code>
-          <code>building tools that feel like calm mornings after rain ☕🌿</code>
+          <code data-i18n="hero.tech.title">// tech I enjoy</code>
+          <code data-i18n="hero.tech.description">stack = ["TypeScript", "Node", "Vanilla JS", "PWAs", "CSS Art"]; </code>
+          <code data-i18n="hero.ethos.title">// ethos</code>
+          <code data-i18n="hero.ethos.description">rendimiento & accesibilidad > todo;</code>
+          <code data-i18n="hero.now.title">// now</code>
+          <code data-i18n="hero.now.description">construyendo herramientas que se sienten como mañanas tranquilas después de la lluvia ☕🌿</code>
         </div>
       </div>
     </section>
 
     <!-- WORK -->
     <section id="work" class="section">
-      <h2>Selected work</h2>
-      <p>Four visual themes echoing my photo gallery — each project tile inherits a palette: <strong>Forest</strong>, <strong>Sunset</strong>, <strong>Night</strong>, and <strong>Urban</strong>.</p>
+      <h2 data-i18n="work.title">Proyectos destacados</h2>
+      <p data-i18n="work.text">Cuatro temas visuales que reflejan mi galería — cada tarjeta hereda una paleta: <strong>Bosque</strong>, <strong>Atardecer</strong>, <strong>Noche</strong>, y <strong>Urbano</strong>.</p>
       <div class="grid cols-3">
         <article class="card project bg-forest">
           <svg class="leaf-corner" width="90" height="90" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 60c40-60 72-42 88-46-6 20-12 40-46 62C18 94 6 60 6 60Z" stroke="white" opacity=".6"/></svg>
@@ -296,7 +326,7 @@
 
     <!-- STRIP mimicking Instagram grid energy -->
     <section class="section" aria-label="Photo-inspired strip">
-      <h2>Visual cues I design with</h2>
+      <h2 data-i18n="strip.title">Inspiraciones con las que diseño</h2>
       <div class="strip" role="list">
         <div class="tile t1" role="listitem" aria-label="Andean mountains after rain"></div>
         <div class="tile t2" role="listitem" aria-label="Milky Way core"></div>
@@ -304,43 +334,45 @@
         <div class="tile t4" role="listitem" aria-label="Subway interior, urban lines"></div>
         <div class="tile t5" role="listitem" aria-label="Rainbow over valley"></div>
       </div>
-      <p style="margin-top:12px; color:var(--muted)">Replace the strip images with your own later — the palette and layout will already match.</p>
+      <p style="margin-top:12px; color:var(--muted)"></p>
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="section">
+<section id="about" class="section">
       <div class="about">
         <div>
-          <h2>About me</h2>
+          <h2 data-i18n="about.title">Sobre mí</h2>
           <div class="underline"></div>
-          <p>Hi! I’m Gabriel, a Colombian developer who blends <strong>clean engineering</strong> with <strong>calm, nature‑driven visuals</strong>. I’m into progressive enhancement, micro‑interactions, and keeping bundles tiny.</p>
+          <p data-i18n="about.text">
+            ¡Hola! Soy Gabriel, un desarrollador colombiano que combina <strong>ingeniería limpia</strong> con <strong>visuales tranquilos inspirados en la naturaleza</strong>.
+          </p>
           <ul>
-            <li>Performance budgets & Core Web Vitals</li>
-            <li>Accessible UI systems (WCAG 2.2 AA)</li>
-            <li>Node, TypeScript/JavaScript, HTML/CSS</li>
-            <li>PWAs, Service Workers, SSR/SSG</li>
+            <li data-i18n="about.li1">Presupuestos de rendimiento & Core Web Vitals</li>
+            <li data-i18n="about.li2">Sistemas de UI accesibles (WCAG 2.2 AA)</li>
+            <li data-i18n="about.li3">Node, TypeScript/JavaScript, HTML/CSS</li>
+            <li data-i18n="about.li4">PWAs, Service Workers, SSR/SSG</li>
           </ul>
-          <p style="color:var(--muted)">Fun: astrophotography, hikes, and the occasional steel‑wool long exposure.</p>
+          <p style="color:var(--muted)" data-i18n="about.fun">Pasatiempos: astrofotografía, caminatas y exposiciones largas con lana de acero.</p>
         </div>
-        <div class="photo" role="img" aria-label="Moody mountains with fog"></div>
+        <div class="photo"></div>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section id="contact" class="section">
-      <h2>Let’s build something</h2>
-      <p>Reach out for collaboration, freelance work, or just to say hi.</p>
+      <h2 data-i18n="contact.title">Construyamos algo</h2>
+      <p data-i18n="contact.text">Escríbeme para colaborar, trabajos freelance o simplemente saludar.</p>
       <form class="card" style="padding:18px; display:grid; gap:10px" onsubmit="sendEmail(event)">
         <label>
-          <span style="display:block; margin-bottom:6px">Your email</span>
-          <input id="email" type="email" required placeholder="you@example.com" style="width:100%; padding:12px 14px; background:var(--glass); color:var(--text); border:1px solid var(--ring); border-radius:12px"/>
+          <span data-i18n="contact.email.title">Your email</span>
+          <input data-i18n="contact.email.placeholder" id="email" type="email" required placeholder="you@example.com" style="width:100%; padding:12px 14px; background:var(--glass); color:var(--text); border:1px solid var(--ring); border-radius:12px"/>
         </label>
         <label>
-          <span style="display:block; margin-bottom:6px">Message</span>
-          <textarea id="message" required rows="5" placeholder="Tell me about your idea…" style="width:100%; padding:12px 14px; background:var(--glass); color:var(--text); border:1px solid var(--ring); border-radius:12px"></textarea>
+          <span data-i18n="contact.message.title">Message</span>
+          <textarea data-i18n="contact.message.placeholder" id="message" required rows="5" placeholder="Tell me about your idea…" style="width:100%; padding:12px 14px; background:var(--glass); color:var(--text); border:1px solid var(--ring); border-radius:12px"></textarea>
         </label>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
-          <button class="btn" type="submit">Send</button>
+          <button data-i18n="contact.send" class="btn" type="submit">Send</button>
           <a class="btn" href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
           <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
           <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
@@ -352,7 +384,7 @@
   <footer>
     <div class="wrap">
       <div class="links">
-        <a href="#top">Back to top</a>
+        <a href="#top" data-i18n="footer.top">Volver arriba</a>
         <span>•</span>
         <span>© <span id="year"></span> Gabriel Márquez</span>
       </div>
@@ -364,7 +396,122 @@
     <span id="themeLabel">Night</span>
   </button>
 
-  <script>
+ <script>
+    const translations = {
+      es: {
+        nav: {work:"Proyectos", about:"Sobre mí", contact:"Contacto"},
+        hero: {
+          role:"const rol = 'Desarrollador web';",
+          title:"Interfaces inspiradas en la naturaleza para la web humana.",
+          lead:"Diseño y construyo sitios y aplicaciones rápidas y accesibles con un estilo guiado por mi galería: <em>noches estrelladas</em>, <em>bosques verdes</em>, <em>atardeceres cálidos</em> y un toque <em>urbano</em>.",
+          projects:"Ver proyectos",
+          about:"Sobre mí",
+          tech: {
+            title: "// tecnologías que disfruto",
+            description: "Node, TypeScript/JavaScript, HTML/CSS, PWAs, Service Workers, SSR/SSG"
+          },
+          ethos: {
+            title: "// ethos",
+            description: "rendimiento & accesibilidad > todo;"
+          },
+          now: {
+            title: "// ahora mismo",
+            description: "construyendo herramientas que se sienten como mañanas tranquilas después de la lluvia ☕🌿"
+          }
+        },
+        work: {
+          title:"Proyectos destacados",
+          text:"Cuatro temas visuales que reflejan mi galería — cada tarjeta hereda una paleta: <strong>Bosque</strong>, <strong>Atardecer</strong>, <strong>Noche</strong>, y <strong>Urbano</strong>."
+        },
+        strip: {
+            title: "Inspiraciones con las que diseño"
+        },
+        about: {
+          title:"Sobre mí",
+          text:"¡Hola! Soy Gabriel, un desarrollador colombiano que combina <strong>ingeniería limpia</strong> con <strong>visuales tranquilos inspirados en la naturaleza</strong>.",
+          li1:"Presupuestos de rendimiento & Core Web Vitals",
+          li2:"Sistemas de UI accesibles (WCAG 2.2 AA)",
+          li3:"Node, TypeScript/JavaScript, HTML/CSS",
+          li4:"PWAs, Service Workers, SSR/SSG",
+          fun:"Pasatiempos: astrofotografía, caminatas y exposiciones largas con lana de acero."
+        },
+        contact: {title:"Construyamos algo", text:"Escríbeme para colaborar, trabajos freelance o simplemente saludar.", 
+            email: {title: "Tu correo electrónico", placeholder:"tú@ejemplo.com"},
+            message: {title: "Mensaje", placeholder:"Cuéntame sobre tu idea…"},
+            send:"Enviar"
+        },
+        footer: {top:"Volver arriba"}
+      },
+      en: {
+        nav: {work:"Work", about:"About", contact:"Get in touch"},
+        hero: {
+          role:"const role = 'Web developer';",
+          title:"Nature-inspired interfaces for the human web.",
+          lead:"I design and build fast, accessible sites and apps with a style guided by my camera roll: <em>starry nights</em>, <em>green forests</em>, warm <em>sunsets</em>, and a touch of <em>urban grit</em>.",
+          projects:"See projects",
+          about:"About me",
+          tech: {
+            title: "// technologies I enjoy",
+            description: "Node, TypeScript/JavaScript, HTML/CSS, PWAs, Service Workers, SSR/SSG"
+          },
+          ethos: {
+            title: "// ethos",
+            description: "performance & accessibility > everything;"
+          },
+          now: {
+            title: "// now",
+            description: "building tools that feel like calm mornings after rain ☕🌿"
+          }
+        },
+        work: {
+          title:"Selected work",
+          text:"Four visual themes echoing my photo gallery — each project tile inherits a palette: <strong>Forest</strong>, <strong>Sunset</strong>, <strong>Night</strong>, and <strong>Urban</strong>."
+        },
+        strip: {
+          title: "Visual cues I design with"
+        },
+        about: {
+          title:"About me",
+          text:"Hi! I’m Gabriel, a Colombian developer who blends <strong>clean engineering</strong> with <strong>calm, nature-driven visuals</strong>.",
+          li1:"Performance budgets & Core Web Vitals",
+          li2:"Accessible UI systems (WCAG 2.2 AA)",
+          li3:"Node, TypeScript/JavaScript, HTML/CSS",
+          li4:"PWAs, Service Workers, SSR/SSG",
+          fun:"Fun: astrophotography, hikes, and the occasional steel-wool long exposure."
+        },
+        contact: {title:"Let’s build something", text:"Reach out for collaboration, freelance work, or just to say hi.",
+            email: {title: "Your email", placeholder:"Enter your email"},
+            message: {title: "Message", placeholder:"Tell me about your idea…"},
+            send:"Send"
+        },
+        footer: {top:"Back to top"}
+      }
+    };
+
+    let currentLang = "es";
+    function updateLang(lang){
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el=>{
+        const keys = el.getAttribute("data-i18n").split(".");
+        let text = translations[lang];
+        keys.forEach(k => text = text[k]);
+        if(text){
+          if(el.tagName.toLowerCase()==="input" || el.tagName.toLowerCase()==="textarea"){
+            el.placeholder = text;
+          } else {
+            el.innerHTML = text;
+          }
+        }
+      });
+      document.getElementById("langToggle").textContent = lang==="es" ? "EN" : "ES";
+    }
+
+    document.getElementById("langToggle").addEventListener("click", ()=>{
+      updateLang(currentLang==="es" ? "en" : "es");
+    });
+
+    updateLang("es"); // idioma inicial
     /* ================= STARFIELD (night photos) ================= */
     (function(){
       const c = document.getElementById('stars');
